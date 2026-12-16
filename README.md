@@ -28,8 +28,8 @@ Dua PR berikut mensimulasikan aturan di [docs/01-tim-cross-peer-review.md](docs/
 
 | PR | Author | Reviewer | Alur |
 | --- | --- | --- | --- |
-| [#1](../../pull/1) | QA-01 (Kel. B) | BE-01, FE-01 (Kel. A) | Komentar `[blocker]`, `[saran]`, `[tanya]` → commit perbaikan → approve → squash merge |
-| [#2](../../pull/2) | PM-01 | QA-01, BE-02 (Kel. B) | Unggah laporan Word/PDF → cek konsistensi data → approve → squash merge |
+| [#1](https://github.com/Bigesg/shopngo-quality-gates/pull/1) | QA-01 (Kel. B) | BE-01, FE-01 (Kel. A) | Komentar `[blocker]`, `[saran]`, `[tanya]` → commit perbaikan → approve → squash merge |
+| [#2](https://github.com/Bigesg/shopngo-quality-gates/pull/2) | PM-01 | QA-01, BE-02 (Kel. B) | Unggah laporan Word/PDF → cek konsistensi data → approve → squash merge |
 
 ## Konteks simulasi
 
