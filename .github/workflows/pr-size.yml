@@ -1,0 +1,34 @@
+name: Cek Ukuran PR
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  ukuran-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hitung baris perubahan
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const LIMIT = 400;
+            const pr = { ...context.repo, issue_number: context.issue.number };
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              ...context.repo,
+              pull_number: context.issue.number,
+            });
+            const total = files.reduce((n, f) => n + f.additions + f.deletions, 0);
+            await core.summary.addRaw(`Baris perubahan: ${total} (batas ${LIMIT})`).write();
+
+            const labels = (await github.rest.issues.listLabelsOnIssue(pr)).data.map((l) => l.name);
+            if (total > LIMIT && !labels.includes("too-large")) {
+              await github.rest.issues.addLabels({ ...pr, labels: ["too-large"] });
+            }
+            if (total > LIMIT) {
+              core.setFailed(`PR berisi ${total} baris. Pecah PR agar maksimal ${LIMIT} baris.`);
+            }
