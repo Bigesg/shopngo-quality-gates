@@ -1,5 +1,7 @@
 # Tugas 3B: Sprint 1 Review Report ShopNGo
 
+**Catatan:** seluruh data Sprint 1 di laporan ini adalah data simulasi untuk keperluan tugas, bukan hasil pengukuran aplikasi yang berjalan.
+
 | Item | Keterangan |
 | --- | --- |
 | Periode sprint | Senin 30 November sampai Jumat 11 Desember 2026 (10 hari kerja) |
